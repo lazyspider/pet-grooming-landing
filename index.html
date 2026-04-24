@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pawfect Groom — Pet Grooming Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --peach: #FF8C69;
+      --coral: #FF6B6B;
+      --salmon: #FFA07A;
+      --butter: #FFD93D;
+      --mint: #6BCB77;
+      --cream: #FFF5EB;
+      --brown: #8B5E3C;
+      --dark: #3D2B1F;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --shadow-clay:
+        8px 8px 16px rgba(180, 130, 90, 0.25),
+        -6px -6px 12px rgba(255, 255, 255, 0.85);
+      --shadow-clay-hover:
+        12px 12px 24px rgba(180, 130, 90, 0.3),
+        -8px -8px 16px rgba(255, 255, 255, 0.9);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255, 245, 235, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid rgba(139, 94, 60, 0.1);
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.6rem;
+      color: var(--coral);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--brown);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--coral); }
+
+    .btn {
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      border: none;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--peach), var(--coral));
+      color: white;
+      box-shadow: 4px 4px 10px rgba(255, 107, 107, 0.4), -2px -2px 6px rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 6px 6px 16px rgba(255, 107, 107, 0.5), -3px -3px 8px rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--coral);
+      box-shadow: var(--shadow-clay);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-clay-hover);
+    }
+
+    .nav-cta { padding: 0.5rem 1.2rem; font-size: 0.9rem; }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .hamburger {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--brown);
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .hamburger::before,
+    .hamburger::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 2px;
+      background: var(--brown);
+      left: 0;
+      transition: var(--transition);
+    }
+
+    .hamburger::before { top: -7px; }
+    .hamburger::after { top: 7px; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(255, 140, 105, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+        var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 215, 100, 0.15), transparent 70%);
+      top: -100px;
+      right: -100px;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 140, 105, 0.12), transparent 70%);
+      bottom: -50px;
+      left: -80px;
+      animation: float 8s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-30px); }
+    }
+
+    .hero-content { max-width: 700px; position: relative; z-index: 1; }
+
+    .paw-icon {
+      font-size: 4rem;
+      display: inline-block;
+      animation: bounce 2s ease-in-out infinite;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 8px 16px rgba(255, 107, 107, 0.3));
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-15px) rotate(5deg); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--peach), var(--coral));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--brown);
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+
+    .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .hero .btn { padding: 0.8rem 2rem; font-size: 1rem; }
+
+    /* ===== SECTION COMMON ===== */
+    .section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--peach);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--brown);
+      opacity: 0.8;
+      margin-bottom: 3rem;
+    }
+
+    /* ===== SERVICES ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 2.2rem 1.8rem;
+      box-shadow: var(--shadow-clay);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-clay-hover);
+    }
+
+    .service-card.featured {
+      border: 2px solid var(--peach);
+    }
+
+    .service-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: linear-gradient(135deg, var(--butter), #f5c800);
+      color: var(--dark);
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: 50px;
+      letter-spacing: 0.5px;
+    }
+
+    .service-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      box-shadow: var(--shadow-clay);
+    }
+
+    .icon-bath { background: linear-gradient(135deg, #a8d8f0, #7ec8e3); }
+    .icon-full { background: linear-gradient(135deg, var(--salmon), var(--peach)); }
+    .icon-pamper { background: linear-gradient(135deg, var(--butter), #f5a623); }
+    .icon-carte { background: linear-gradient(135deg, var(--mint), #4caf50); }
+
+    .service-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+      color: var(--dark);
+    }
+
+    .service-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--coral);
+      margin-bottom: 1rem;
+    }
+
+    .service-price span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--brown);
+      opacity: 0.7;
+    }
+
+    .service-card ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .service-card li {
+      font-size: 0.9rem;
+      color: var(--brown);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .service-card li::before {
+      content: '✓';
+      color: var(--mint);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* ===== GALLERY ===== */
+    .gallery-section { background: white; border-radius: 40px; margin: 2rem auto; padding: 4rem 2rem; max-width: 1200px; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+      box-shadow: var(--shadow-clay);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+
+    .gallery-item:hover img { transform: scale(1.08); }
+
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem 1rem 1rem;
+      background: linear-gradient(to top, rgba(61, 43, 31, 0.85), transparent);
+      color: white;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transform: translateY(100%);
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay { transform: translateY(0); }
+
+    /* ===== BOOKING ===== */
+    .booking-section { background: white; border-radius: 40px; margin: 2rem auto; padding: 4rem 2rem; max-width: 800px; }
+
+    .booking-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--brown);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.8rem 1rem;
+      border: 2px solid rgba(139, 94, 60, 0.15);
+      border-radius: var(--radius-sm);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      color: var(--dark);
+      background: var(--cream);
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--peach);
+      box-shadow: 0 0 0 3px rgba(255, 140, 105, 0.2);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-submit {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+
+    .form-submit .btn {
+      padding: 0.9rem 2.5rem;
+      font-size: 1rem;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-clay);
+      transition: var(--transition);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-clay-hover);
+    }
+
+    .stars {
+      color: var(--butter);
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+    }
+
+    .testimonial-card blockquote {
+      font-size: 0.95rem;
+      color: var(--brown);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 3px 3px 8px rgba(0,0,0,0.15);
+    }
+
+    .author-name { font-weight: 800; font-size: 0.95rem; color: var(--dark); }
+    .author-pet { font-size: 0.8rem; color: var(--peach); font-weight: 600; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.7);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.8rem;
+      color: var(--salmon);
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover { color: var(--salmon); }
+
+    .footer-copy { font-size: 0.8rem; opacity: 0.5; }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(150%);
+      background: var(--mint);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(107, 203, 119, 0.4);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-toggle { display: block; }
+
+      .booking-form { grid-template-columns: 1fr; }
+
+      .hero h1 { font-size: 2rem; }
+      .paw-icon { font-size: 3rem; }
+    }
+
+    /* Mobile nav overlay */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 245, 235, 0.97);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .mobile-close {
+      position: absolute;
+      top: 1.2rem;
+      right: 2rem;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--brown);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="#" class="nav-logo">
+      <span>🐾</span> Pawfect Groom
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#booking">Booking</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#booking" class="btn btn-primary nav-cta">Book Now</a></li>
+    </ul>
+    <button class="mobile-toggle" onclick="document.querySelector('.mobile-menu').classList.add('open')" aria-label="Open menu">
+      <span class="hamburger"></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu">
+    <button class="mobile-close" onclick="document.querySelector('.mobile-menu').classList.remove('open')" aria-label="Close menu">✕</button>
+    <a href="#services" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Services</a>
+    <a href="#gallery" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Gallery</a>
+    <a href="#booking" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Booking</a>
+    <a href="#testimonials" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Reviews</a>
+    <a href="#booking" class="btn btn-primary" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Book Now</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content fade-in">
+      <div class="paw-icon">🐾</div>
+      <h1>Where Every Pet Gets the <span>Pawfect</span> Pamper</h1>
+      <p>Professional grooming, gentle care, and tail-wagging results — because your furry family deserves the very best.</p>
+      <div class="hero-buttons">
+        <a href="#booking" class="btn btn-primary">Book an Appointment</a>
+        <a href="#services" class="btn btn-secondary">View Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Grooming Packages</h2>
+    <p class="section-subtitle">From a quick brush to a full spa day — we've got a package for every pet and every budget.</p>
+
+    <div class="services-grid">
+      <!-- Bath & Brush -->
+      <div class="service-card fade-in">
+        <div class="service-icon icon-bath">🛁</div>
+        <h3>Bath & Brush</h3>
+        <div class="service-price">$35 <span>/ session</span></div>
+        <ul>
+          <li>Oatmeal shampoo bath</li>
+          <li>Blow dry & brush out</li>
+          <li>Ear cleaning</li>
+          <li>Nail trim</li>
+          <li>Spritz & bandana</li>
+        </ul>
+      </div>
+
+      <!-- Full Groom -->
+      <div class="service-card featured fade-in">
+        <div class="service-badge">Most Popular</div>
+        <div class="service-icon icon-full">✂️</div>
+        <h3>Full Groom</h3>
+        <div class="service-price">$65 <span>/ session</span></div>
+        <ul>
+          <li>Everything in Bath & Brush</li>
+          <li>Breed-specific haircut</li>
+          <li>Teeth brushing</li>
+          <li>Paw pad trim</li>
+          <li>Blueberry facial</li>
+        </ul>
+      </div>
+
+      <!-- Pamper Package -->
+      <div class="service-card fade-in">
+        <div class="service-icon icon-pamper">💆</div>
+        <h3>Pamper Package</h3>
+        <div class="service-price">$95 <span>/ session</span></div>
+        <ul>
+          <li>Everything in Full Groom</li>
+          <li>De-shedding treatment</li>
+          <li>Aromatherapy bath</li>
+          <li>Paw massage & balm</li>
+          <li>Free nail touch-up</li>
+        </ul>
+      </div>
+
+      <!-- A La Carte -->
+      <div class="service-card fade-in">
+        <div class="service-icon icon-carte">🎯</div>
+        <h3>A La Carte</h3>
+        <div class="service-price">Custom <span>/ session</span></div>
+        <ul>
+          <li>Nail trim — $12</li>
+          <li>Ear cleaning — $10</li>
+          <li>Teeth brushing — $10</li>
+          <li>De-shed — $25</li>
+          <li>Add any service individually</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section" id="gallery">
+    <div class="section" style="padding-top:0; padding-bottom:0;">
+      <div class="section-label">Our Work</div>
+      <h2 class="section-title">Pet Gallery</h2>
+      <p class="section-subtitle">Real pets, real results. See the pawfect makeovers our clients love.</p>
+    </div>
+
+    <div class="gallery-grid" style="max-width:1100px; margin: 0 auto;">
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=80" alt="Golden Retriever after grooming">
+        <div class="gallery-overlay">Daisy — Full Groom</div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&q=80" alt="Cat with clean fur">
+        <div class="gallery-overlay">Mochi — Bath & Brush</div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1558788353-f76d92427f16?w=600&q=80" alt="Small white dog">
+        <div class="gallery-overlay">Biscuit — Pamper Package</div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600&q=80" alt="Dalmatian dog">
+        <div class="gallery-overlay">Spot — Full Groom</div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=600&q=80" alt="Happy dog portrait">
+        <div class="gallery-overlay">Charlie — Bath & Brush</div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=600&q=80" alt="Corgi after grooming">
+        <div class="gallery-overlay">Peanut — Full Groom</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="booking-section" id="booking">
+    <div class="section" style="padding-top:0; padding-bottom:0;">
+      <div class="section-label">Reserve Your Spot</div>
+      <h2 class="section-title">Book an Appointment</h2>
+      <p class="section-subtitle">Tell us about your pet and we'll confirm your booking within 2 hours.</p>
+    </div>
+
+    <form class="booking-form" id="bookingForm" novalidate>
+      <div class="form-group">
+        <label for="ownerName">Your Name</label>
+        <input type="text" id="ownerName" placeholder="Jane Smith" required>
+      </div>
+
+      <div class="form-group">
+        <label for="petName">Pet's Name</label>
+        <input type="text" id="petName" placeholder="Buddy" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="jane@example.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" placeholder="(555) 123-4567" required>
+      </div>
+
+      <div class="form-group">
+        <label for="service">Service Package</label>
+        <select id="service" required>
+          <option value="" disabled selected>Select a package...</option>
+          <option value="bath">Bath & Brush — $35</option>
+          <option value="full">Full Groom — $65</option>
+          <option value="pamper">Pamper Package — $95</option>
+          <option value="carte">A La Carte — Custom</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="date">Preferred Date</label>
+        <input type="date" id="date" required>
+      </div>
+
+      <div class="form-group full">
+        <label for="notes">Special Requests or Notes</label>
+        <textarea id="notes" placeholder="Any allergies, sensitivities, or special requests for your pet..."></textarea>
+      </div>
+
+      <div class="form-submit">
+        <button type="submit" class="btn btn-primary">🐾 Book Appointment</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section" id="testimonials">
+    <div class="section-label">What Pet Parents Say</div>
+    <h2 class="section-title">Testimonials</h2>
+    <p class="section-subtitle">Don't just take our word for it — hear from the pets (and their humans)!</p>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Biscuit comes home smelling like a dream and looking absolutely gorgeous. The team is so patient with nervous pups — this is the only groomer we'll ever use!"</blockquote>
+        <div class="testimonial-author">
+          <img class="author-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Sarah M.">
+          <div>
+            <div class="author-name">Sarah M.</div>
+            <div class="author-pet">🐶 Biscuit (Pomeranian)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Mochi is not a fan of being handled, but the groomers here are gentle and calm. She actually purrs when we pull up to the parking lot now. Unreal!"</blockquote>
+        <div class="testimonial-author">
+          <img class="author-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="James T.">
+          <div>
+            <div class="author-name">James T.</div>
+            <div class="author-pet">🐱 Mochi (Persian Cat)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <blockquote>"We tried three groomers before finding Pawfect Groom. Charlie always comes back with that 'fresh from the spa' look. Worth every penny for the Pamper Package!"</blockquote>
+        <div class="testimonial-author">
+          <img class="author-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80" alt="Priya R.">
+          <div>
+            <div class="author-name">Priya R.</div>
+            <div class="author-pet">🐶 Charlie (Golden Retriever)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">🐾 Pawfect Groom</div>
+    <ul class="footer-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#booking">Book Now</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Pawfect Groom Studio. Made with ❤️ for pets everywhere.</p>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">✅ Booking request sent! We'll confirm within 2 hours.</div>
+
+  <script>
+    // Set min date for booking
+    const dateInput = document.getElementById('date');
+    if (dateInput) {
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.setAttribute('min', today);
+    }
+
+    // Form submission
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const required = this.querySelectorAll('[required]');
+      let valid = true;
+
+      required.forEach(field => {
+        if (!field.value.trim()) {
+          field.style.borderColor = '#FF6B6B';
+          valid = false;
+        } else {
+          field.style.borderColor = '';
+        }
+      });
+
+      if (!valid) return;
+
+      // Show toast
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+
+      this.reset();
+    });
+
+    // Clear error on input
+    document.querySelectorAll('[required]').forEach(field => {
+      field.addEventListener('input', () => { field.style.borderColor = ''; });
+    });
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
